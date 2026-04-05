@@ -5,3 +5,4 @@ logs/
 .claude/
 .DS_Store
 CLAUDE.md
+demo/vendor/
