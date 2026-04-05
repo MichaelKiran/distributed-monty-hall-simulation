@@ -1,0 +1,7 @@
+build/
+manual_build/
+benchmark_results.csv
+logs/
+.claude/
+.DS_Store
+CLAUDE.md

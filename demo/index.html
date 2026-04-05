@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monty Hall 3D Demo</title>
+  <style>
+    :root {
+      --bg-top: #18040b;
+      --bg-bottom: #350a15;
+      --gold: #efbe55;
+      --gold-deep: #9c6413;
+      --cream: #fff5dc;
+      --ink: #1f130d;
+      --panel: rgba(4, 4, 5, 0.82);
+      --panel-line: rgba(255, 255, 255, 0.09);
+      --accent: #cc3943;
+      --teal: #4bc3c8;
+      --win: #46b36e;
+      --lose: #d66363;
+      --muted: rgba(255, 240, 220, 0.72);
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 234, 173, 0.16), transparent 18%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.03) 0,
+          rgba(255,255,255,0.03) 6px,
+          transparent 6px,
+          transparent 48px
+        );
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    #root {
+      width: 100%;
+      height: 100%;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hud {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      padding: 18px 18px 0;
+    }
+
+    .brand {
+      max-width: 360px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: var(--panel);
+      border: 1px solid var(--panel-line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand .eyebrow {
+      margin: 0 0 8px;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+
+    .brand p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    .info-button {
+      pointer-events: auto;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 4px;
+      background: #050506;
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font: inherit;
+      font-size: 1.3rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.22);
+    }
+
+    .status-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+      padding: 0 16px;
+    }
+
+    .status {
+      width: min(760px, calc(100% - 16px));
+      padding: 14px 16px;
+      border-radius: 6px;
+      background: rgba(5, 5, 6, 0.9);
+      border: 1px solid var(--panel-line);
+      box-shadow: var(--shadow);
+      line-height: 1.55;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .status strong {
+      color: var(--gold);
+    }
+
+    .status.win strong {
+      color: var(--win);
+    }
+
+    .status.lose strong {
+      color: var(--lose);
+    }
+
+    .action-stage {
+      position: absolute;
+      left: 50%;
+      top: 64%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 40px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .decision-banner {
+      align-self: center;
+      max-width: 640px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      background: rgba(5, 5, 6, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow);
+      text-align: center;
+      pointer-events: auto;
+    }
+
+    .decision-banner strong {
+      color: var(--gold);
+    }
+
+    .decision-actions {
+      align-self: center;
+      display: flex;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .round-actions {
+      align-self: center;
+      display: flex;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .door-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .door-btn {
+      pointer-events: auto;
+      border: 0;
+      border-radius: 4px;
+      padding: 14px 12px;
+      background: rgba(5, 5, 6, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--cream);
+      font: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      transition: transform 150ms ease, background 150ms ease;
+    }
+
+    .door-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(11, 11, 12, 0.94);
+    }
+
+    .door-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+      transform: none;
+    }
+
+    .door-btn .door-title {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .door-btn .door-caption {
+      display: block;
+      line-height: 1.25;
+      color: var(--muted);
+    }
+
+    .bottom-bar {
+      margin-top: auto;
+      padding: 0 16px 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .control-panel {
+      width: min(640px, 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 4px;
+      background: rgba(5, 5, 6, 0.92);
+      border: 1px solid var(--panel-line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      pointer-events: auto;
+    }
+
+    .pill {
+      border: 0;
+      border-radius: 4px;
+      padding: 11px 16px;
+      font: inherit;
+      cursor: pointer;
+      color: #4a2508;
+      background: #060607;
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pill.alt {
+      background: #060607;
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .stat-chip {
+      min-width: 120px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .stat-chip strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+
+    .stat-chip span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(10, 5, 8, 0.7);
+      backdrop-filter: blur(8px);
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: min(680px, 100%);
+      padding: 24px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #fff7e6, #f1dfb6);
+      color: var(--ink);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .modal h2 {
+      margin: 0 0 10px;
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .modal p {
+      line-height: 1.65;
+      color: #5a4735;
+    }
+
+    .modal ol {
+      margin: 14px 0;
+      padding-left: 22px;
+      line-height: 1.7;
+      color: #5a4735;
+    }
+
+    .modal .close-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .action-stage {
+        top: 60%;
+      }
+
+      .door-actions {
+        gap: 10px;
+      }
+
+      .door-btn {
+        padding: 14px 10px;
+      }
+
+      .control-panel {
+        justify-content: center;
+      }
+
+      .stats {
+        margin-left: 0;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 12px 12px 0;
+      }
+
+      .brand p {
+        display: none;
+      }
+
+      .door-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .action-stage {
+        top: 58%;
+      }
+
+      .decision-actions {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .round-actions {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .status-wrap {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="./vendor/react.development.js"></script>
+  <script src="./vendor/react-dom.development.js"></script>
+  <script src="./vendor/three.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
