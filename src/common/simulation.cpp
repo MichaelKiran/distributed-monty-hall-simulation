@@ -79,6 +79,11 @@ SimulationResult run_sequential(const SimulationOptions& options) {
     ScopedTimer timer;
     run_local_trials(options.trials, options.seed, result.stay_wins, result.switch_wins);
     result.elapsed_seconds = timer.elapsed_seconds();
+    result.compute_seconds = result.elapsed_seconds;
+    result.trials_per_second =
+        result.elapsed_seconds > 0.0
+            ? static_cast<double>(options.trials) / result.elapsed_seconds
+            : 0.0;
     return result;
 }
 

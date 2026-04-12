@@ -38,9 +38,11 @@ Unavailable dependencies are detected automatically and those targets are skippe
 
 ```bash
 ctest --test-dir build --output-on-failure
+./tests/validate_executables.sh build
 ```
 
 The smoke test validates trial invariants, probability convergence, seed mixing correctness, and chunk decomposition coverage.
+The executable validation script runs every available implementation and checks CSV shape, probability convergence, total-win invariants, timing output, and invalid argument handling.
 
 ## Command Line Interface
 
@@ -166,6 +168,9 @@ Fields `compute_seconds`, `comm_seconds`, `trials_per_second`, `workload_mode`, 
 
 ```bash
 ./scripts/run_benchmarks.sh build > benchmark_results.csv
+
+# Recommended report workflow: repeat runs, enrich metrics, and publish dashboard data
+BENCHMARK_REPEATS=3 ./scripts/run_all.sh build results
 ```
 
 The script exercises:
@@ -173,6 +178,27 @@ The script exercises:
 - OpenMP across schedule types (`static`, `dynamic`, `guided`) × thread counts (1, 2, 4, 8), plus a false-sharing comparison
 - MPI across process counts (1, 2, 4, 8) for both static and dynamic modes, plus chunk-size sweeps
 - CUDA across manual block sizes (64, 128, 256, 512, 1024) and occupancy-tuned
+
+`BENCHMARK_REPEATS` repeats every benchmark command.  Use repeats for report measurements so the analysis can report mean elapsed time and standard deviation instead of relying on a single timing sample.
+
+`scripts/analyze_benchmarks.py` reads raw CSV and writes:
+
+- `results/benchmark_summary.csv`
+- `results/benchmark_dashboard.html`
+- `dashboard/public/benchmark_summary.csv`
+
+The summary adds accuracy error, throughput mean, elapsed-time standard deviation, speedup versus the sequential baseline, and parallel efficiency.  The generated summary is also copied into the Next.js dashboard app.
+
+### Next.js Dashboard
+
+```bash
+cd dashboard
+npm install
+npm run dev
+# open http://localhost:3000
+```
+
+Run `BENCHMARK_REPEATS=3 ./scripts/run_all.sh build results` before starting the dashboard so `dashboard/public/benchmark_summary.csv` exists.  If port `3000` is already in use, Next.js will offer another local port.
 
 ## Metrics for Report Analysis
 
@@ -209,3 +235,29 @@ python3 -m http.server 8000
 ```
 
 The page uses React from a CDN; internet access is required.
+
+## Team Implementation Ownership
+
+Sequential is a benchmarking baseline only.  With three team members, the assessed implementation ownership should be:
+
+| Team member focus | Implementation | Main evidence to present |
+|---|---|---|
+| Shared-memory parallelism | OpenMP | Loop parallelism, thread scaling, static/dynamic/guided schedules, chunk size, false-sharing-safe accumulator path |
+| Distributed-memory parallelism | MPI | SPMD static partitioning, dynamic master-worker mode, process scaling, communication overhead |
+| Heterogeneous parallelism | CUDA | GPU workers, cuRAND streams, block-size tuning, shared-memory reduction, kernel time vs transfer time |
+
+Each member should be able to explain their source file, parallel model, optimization choices, benchmark result, limitation, and one future improvement.
+
+## Report Checklist
+
+For the highest rubric bands, include:
+
+- title and abstract that state the Monty Hall Monte Carlo problem, implementation models, hardware context, and measurement method
+- research questions covering probability convergence, speedup, scaling, and overhead
+- hardware/software environment: CPU, cores, RAM, GPU, CUDA version, MPI version, compiler, operating system
+- correctness evidence: stay rate near `1/3`, switch rate near `2/3`, and `stay_wins + switch_wins == trials`
+- performance metrics: elapsed time, compute time, communication or transfer time, throughput, speedup, efficiency, and standard deviation across repeats
+- charts from the Next.js dashboard or `results/benchmark_dashboard.html`
+- discussion comparing OpenMP schedules, MPI static vs dynamic modes, and CUDA block sizes
+- limitations such as Monte Carlo variance, hardware availability, MPI dispatcher overhead, and CPU/GPU RNG differences
+- future improvements such as larger cluster tests, confidence intervals, OpenCL, and deeper CUDA profiling

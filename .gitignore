@@ -1,8 +1,14 @@
 build/
 manual_build/
 benchmark_results.csv
+results/*.csv
+results/*.html
 logs/
 .claude/
 .DS_Store
 CLAUDE.md
 demo/vendor/
+dashboard/.next/
+dashboard/node_modules/
+dashboard/public/benchmark_summary.csv
+dashboard/out/
