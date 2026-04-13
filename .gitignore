@@ -10,5 +10,4 @@ CLAUDE.md
 demo/vendor/
 dashboard/.next/
 dashboard/node_modules/
-dashboard/public/benchmark_summary.csv
 dashboard/out/
