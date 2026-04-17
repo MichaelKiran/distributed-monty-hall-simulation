@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monty Hall Benchmark Dashboard</title>
+  <style>
+    :root {
+      --bg: #101112;
+      --panel: #181a1b;
+      --ink: #f5f0e8;
+      --muted: #b8c0bf;
+      --line: #303437;
+      --accent: #2db3a3;
+      --accent-2: #e4b84c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 18px 44px; }
+    h1, h2 { margin: 0 0 12px; }
+    p { color: var(--muted); max-width: 860px; }
+    section {
+      margin-top: 22px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .chart-title { fill: var(--ink); font-size: 20px; font-weight: 700; }
+    .axis-label { fill: var(--muted); font-size: 13px; }
+    .value-label { fill: var(--ink); font-size: 13px; }
+    .bar { fill: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--accent-2); font-weight: 700; }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Monty Hall Benchmark Dashboard</h1>
+    <p>Sequential is used only as the baseline. The assessed implementation models are OpenMP, MPI, and CUDA. Speedup and efficiency are calculated against the fastest sequential run for the same trial count.</p>
+
+    <section>
+      <svg viewBox="0 0 920 428" role="img" aria-label="Top Throughput Runs">
+<text x="0" y="22" class="chart-title">Top Throughput Runs</text>
+<text x="0" y="62" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="44" width="666.00" height="20" rx="4" class="bar"></rect>
+<text x="904.00" y="60" class="value-label">3643567671.855 trials/s</text>
+<text x="0" y="92" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="74" width="202.15" height="20" rx="4" class="bar"></rect>
+<text x="440.15" y="90" class="value-label">1105953581.721 trials/s</text>
+<text x="0" y="122" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="104" width="198.82" height="20" rx="4" class="bar"></rect>
+<text x="436.82" y="120" class="value-label">1087707263.160 trials/s</text>
+<text x="0" y="152" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="134" width="193.56" height="20" rx="4" class="bar"></rect>
+<text x="431.56" y="150" class="value-label">1058937816.048 trials/s</text>
+<text x="0" y="182" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="164" width="189.62" height="20" rx="4" class="bar"></rect>
+<text x="427.62" y="180" class="value-label">1037391245.909 trials/s</text>
+<text x="0" y="212" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="194" width="189.58" height="20" rx="4" class="bar"></rect>
+<text x="427.58" y="210" class="value-label">1037163563.676 trials/s</text>
+<text x="0" y="242" class="axis-label">mpi-static-8w | 10000000 trials</text>
+<rect x="230" y="224" width="30.31" height="20" rx="4" class="bar"></rect>
+<text x="268.31" y="240" class="value-label">165818344.672 trials/s</text>
+<text x="0" y="272" class="axis-label">mpi-dynamic-7w | 10000000 trials</text>
+<rect x="230" y="254" width="25.57" height="20" rx="4" class="bar"></rect>
+<text x="263.57" y="270" class="value-label">139877563.653 trials/s</text>
+<text x="0" y="302" class="axis-label">openmp-dynamic-4w | 10000000 trials</text>
+<rect x="230" y="284" width="19.44" height="20" rx="4" class="bar"></rect>
+<text x="257.44" y="300" class="value-label">106336512.144 trials/s</text>
+<text x="0" y="332" class="axis-label">openmp-dynamic-4w | 10000000 trials</text>
+<rect x="230" y="314" width="18.15" height="20" rx="4" class="bar"></rect>
+<text x="256.15" y="330" class="value-label">99305133.200 trials/s</text>
+<text x="0" y="362" class="axis-label">mpi-static-4w | 10000000 trials</text>
+<rect x="230" y="344" width="18.01" height="20" rx="4" class="bar"></rect>
+<text x="256.01" y="360" class="value-label">98510261.186 trials/s</text>
+<text x="0" y="392" class="axis-label">openmp-guided-4w | 10000000 trials</text>
+<rect x="230" y="374" width="17.76" height="20" rx="4" class="bar"></rect>
+<text x="255.76" y="390" class="value-label">97146476.936 trials/s</text>
+</svg>
+    </section>
+
+    <section>
+      <svg viewBox="0 0 920 428" role="img" aria-label="Speedup vs Sequential Baseline">
+<text x="0" y="22" class="chart-title">Speedup vs Sequential Baseline</text>
+<text x="0" y="62" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="44" width="666.00" height="20" rx="4" class="bar"></rect>
+<text x="904.00" y="60" class="value-label">107.583x</text>
+<text x="0" y="92" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="74" width="202.10" height="20" rx="4" class="bar"></rect>
+<text x="440.10" y="90" class="value-label">32.647x</text>
+<text x="0" y="122" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="104" width="197.73" height="20" rx="4" class="bar"></rect>
+<text x="435.73" y="120" class="value-label">31.940x</text>
+<text x="0" y="152" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="134" width="193.61" height="20" rx="4" class="bar"></rect>
+<text x="431.61" y="150" class="value-label">31.275x</text>
+<text x="0" y="182" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="164" width="189.65" height="20" rx="4" class="bar"></rect>
+<text x="427.65" y="180" class="value-label">30.636x</text>
+<text x="0" y="212" class="axis-label">cuda-9766w | 10000000 trials</text>
+<rect x="230" y="194" width="187.12" height="20" rx="4" class="bar"></rect>
+<text x="425.12" y="210" class="value-label">30.226x</text>
+<text x="0" y="242" class="axis-label">mpi-static-8w | 10000000 trials</text>
+<rect x="230" y="224" width="30.07" height="20" rx="4" class="bar"></rect>
+<text x="268.07" y="240" class="value-label">4.858x</text>
+<text x="0" y="272" class="axis-label">mpi-dynamic-7w | 10000000 trials</text>
+<rect x="230" y="254" width="24.61" height="20" rx="4" class="bar"></rect>
+<text x="262.61" y="270" class="value-label">3.976x</text>
+<text x="0" y="302" class="axis-label">openmp-dynamic-4w | 10000000 trials</text>
+<rect x="230" y="284" width="19.37" height="20" rx="4" class="bar"></rect>
+<text x="257.37" y="300" class="value-label">3.129x</text>
+<text x="0" y="332" class="axis-label">openmp-dynamic-4w | 10000000 trials</text>
+<rect x="230" y="314" width="18.09" height="20" rx="4" class="bar"></rect>
+<text x="256.09" y="330" class="value-label">2.922x</text>
+<text x="0" y="362" class="axis-label">mpi-static-4w | 10000000 trials</text>
+<rect x="230" y="344" width="17.99" height="20" rx="4" class="bar"></rect>
+<text x="255.99" y="360" class="value-label">2.907x</text>
+<text x="0" y="392" class="axis-label">openmp-guided-4w | 10000000 trials</text>
+<rect x="230" y="374" width="17.64" height="20" rx="4" class="bar"></rect>
+<text x="255.64" y="390" class="value-label">2.849x</text>
+</svg>
+    </section>
+
+    <section>
+      <h2>Enriched Results</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Detail</th><th>Trials</th><th>Workers</th><th>Repeats</th>
+              <th>Mean s</th><th>Stddev s</th><th>Trials/s</th>
+              <th>Speedup</th><th>Efficiency</th><th>Stay err</th><th>Switch err</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>cuda-9766w</td><td>10000000</td><td>9766</td><td>5</td><td>0.002747</td><td>0.000090</td><td>3643567672</td><td>107.58x</td><td>0.01</td><td>0.00016</td><td>0.00016</td></tr>
+<tr><td>cuda-9766w</td><td>10000000</td><td>9766</td><td>5</td><td>0.009449</td><td>0.000260</td><td>1058937816</td><td>31.28x</td><td>0.00</td><td>0.00016</td><td>0.00016</td></tr>
+<tr><td>cuda-9766w</td><td>10000000</td><td>9766</td><td>5</td><td>0.009777</td><td>0.001246</td><td>1037163564</td><td>30.23x</td><td>0.00</td><td>0.00016</td><td>0.00016</td></tr>
+<tr><td>cuda-9766w</td><td>10000000</td><td>9766</td><td>5</td><td>0.009052</td><td>0.000335</td><td>1105953582</td><td>32.65x</td><td>0.00</td><td>0.00016</td><td>0.00016</td></tr>
+<tr><td>cuda-9766w</td><td>10000000</td><td>9766</td><td>5</td><td>0.009646</td><td>0.000288</td><td>1037391246</td><td>30.64x</td><td>0.00</td><td>0.00016</td><td>0.00016</td></tr>
+<tr><td>cuda-9766w</td><td>10000000</td><td>9766</td><td>5</td><td>0.009252</td><td>0.000842</td><td>1087707263</td><td>31.94x</td><td>0.00</td><td>0.00016</td><td>0.00016</td></tr>
+<tr><td>mpi-dynamic-3w</td><td>10000000</td><td>3</td><td>5</td><td>0.142693</td><td>0.027695</td><td>71994760</td><td>2.07x</td><td>0.69</td><td>0.00005</td><td>0.00005</td></tr>
+<tr><td>mpi-dynamic-3w</td><td>10000000</td><td>3</td><td>5</td><td>0.127368</td><td>0.020472</td><td>79982413</td><td>2.32x</td><td>0.77</td><td>0.00009</td><td>0.00009</td></tr>
+<tr><td>mpi-dynamic-1w</td><td>10000000</td><td>1</td><td>5</td><td>0.353538</td><td>0.030657</td><td>28457129</td><td>0.84x</td><td>0.84</td><td>0.00017</td><td>0.00017</td></tr>
+<tr><td>mpi-dynamic-3w</td><td>10000000</td><td>3</td><td>5</td><td>0.133725</td><td>0.013790</td><td>75426302</td><td>2.21x</td><td>0.74</td><td>0.00021</td><td>0.00021</td></tr>
+<tr><td>mpi-dynamic-7w</td><td>10000000</td><td>7</td><td>5</td><td>0.074328</td><td>0.018409</td><td>139877564</td><td>3.98x</td><td>0.57</td><td>0.00013</td><td>0.00013</td></tr>
+<tr><td>mpi-static-2w</td><td>10000000</td><td>2</td><td>5</td><td>0.180887</td><td>0.018696</td><td>55739322</td><td>1.63x</td><td>0.82</td><td>0.00018</td><td>0.00018</td></tr>
+<tr><td>mpi-static-4w</td><td>10000000</td><td>4</td><td>5</td><td>0.101673</td><td>0.004562</td><td>98510261</td><td>2.91x</td><td>0.73</td><td>0.00027</td><td>0.00027</td></tr>
+<tr><td>mpi-static-8w</td><td>10000000</td><td>8</td><td>5</td><td>0.060836</td><td>0.006765</td><td>165818345</td><td>4.86x</td><td>0.61</td><td>0.00011</td><td>0.00011</td></tr>
+<tr><td>openmp-dynamic-4w</td><td>10000000</td><td>4</td><td>5</td><td>0.126008</td><td>0.021444</td><td>80922257</td><td>2.35x</td><td>0.59</td><td>0.00030</td><td>0.00030</td></tr>
+<tr><td>openmp-dynamic-4w</td><td>10000000</td><td>4</td><td>5</td><td>0.356012</td><td>0.019981</td><td>28161699</td><td>0.83x</td><td>0.21</td><td>0.00013</td><td>0.00013</td></tr>
+<tr><td>openmp-dynamic-4w</td><td>10000000</td><td>4</td><td>5</td><td>0.094434</td><td>0.006964</td><td>106336512</td><td>3.13x</td><td>0.78</td><td>0.00020</td><td>0.00020</td></tr>
+<tr><td>openmp-guided-4w</td><td>10000000</td><td>4</td><td>5</td><td>0.103716</td><td>0.010366</td><td>97146477</td><td>2.85x</td><td>0.71</td><td>0.00020</td><td>0.00020</td></tr>
+<tr><td>openmp-dynamic-4w</td><td>10000000</td><td>4</td><td>5</td><td>0.101121</td><td>0.007125</td><td>99305133</td><td>2.92x</td><td>0.73</td><td>0.00020</td><td>0.00020</td></tr>
+<tr><td>openmp-static-4w</td><td>10000000</td><td>4</td><td>5</td><td>0.105808</td><td>0.014405</td><td>95774235</td><td>2.79x</td><td>0.70</td><td>0.00020</td><td>0.00020</td></tr>
+<tr><td>sequential-1w</td><td>10000000</td><td>1</td><td>5</td><td>0.295520</td><td>0.007362</td><td>33855360</td><td>1.00x</td><td>1.00</td><td>0.00011</td><td>0.00011</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

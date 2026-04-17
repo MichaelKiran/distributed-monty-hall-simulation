@@ -16,6 +16,7 @@ function Require-Exe($Path) {
     if (-not (Test-Path $Path)) {
         throw "Missing executable: $Path"
     }
+    (Resolve-Path $Path).Path
 }
 
 function Add-Row([System.Collections.Generic.List[string]]$Rows, [string]$Name, [scriptblock]$Command) {
@@ -39,16 +40,11 @@ if ($Repeats -lt 1) {
 
 New-Item -ItemType Directory -Force $ResultsDir | Out-Null
 
-$seq = Join-Path $BuildDir "monty_hall_sequential.exe"
-$omp = Join-Path $BuildDir "monty_hall_openmp.exe"
-$mpi = Join-Path $BuildDir "monty_hall_mpi.exe"
-$cuda = Join-Path $BuildDir "monty_hall_cuda.exe"
-
-Require-Exe $seq
-Require-Exe $omp
-Require-Exe $mpi
-Require-Exe $cuda
-Require-Exe $mpiExec
+$seq = Require-Exe (Join-Path $BuildDir "monty_hall_sequential.exe")
+$omp = Require-Exe (Join-Path $BuildDir "monty_hall_openmp.exe")
+$mpi = Require-Exe (Join-Path $BuildDir "monty_hall_mpi.exe")
+$cuda = Require-Exe (Join-Path $BuildDir "monty_hall_cuda.exe")
+$mpiExec = Require-Exe $mpiExec
 
 $rows = [System.Collections.Generic.List[string]]::new()
 $rows.Add($header)

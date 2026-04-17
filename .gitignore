@@ -1,8 +1,6 @@
 build/
 manual_build/
-benchmark_results.csv
-results/*.csv
-results/*.html
+/benchmark_results.csv
 logs/
 .claude/
 .DS_Store

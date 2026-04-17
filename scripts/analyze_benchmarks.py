@@ -42,7 +42,7 @@ def stdev(values: list[float]) -> float:
 
 
 def load_rows(path: Path) -> list[dict[str, str]]:
-    with path.open(newline="") as handle:
+    with path.open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         return [row for row in reader if row.get("implementation")]
 
